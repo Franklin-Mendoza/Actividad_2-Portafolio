@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section id="inicio" class="pt-32 pb-20 bg-gray-900">
+    <div class="container mx-auto px-6 text-center">
+        <div class="inline-block bg-blue-600 rounded-full px-4 py-1 text-sm mb-4">
+            Tecnologias Emergentes II - Flask y Jinja2
+        </div>
+        <h1 class="text-5xl md:text-6xl font-bold mb-4">
+            Franklin <span class="text-blue-500">Vladimir Mendoza Quispe</span>
+        </h1>
+        <h2 class="text-2xl md:text-3xl text-gray-300 mb-6">
+            Estudiante de 7mo "C"
+        </h2>
+        <p class="text-gray-400 max-w-2xl mx-auto mb-8">
+            Aplicacion desarrollada con Flask y Jinja2 para la materia de Tecnologias Emergentes II
+        </p>
+        <div class="flex justify-center gap-4">
+            <a href="#proyectos" class="bg-blue-600 hover:bg-blue-700 px-6 py-3 rounded-lg font-semibold">
+                Ver Proyectos
+            </a>
+            <a href="#contacto" class="border border-blue-600 hover:bg-blue-600 px-6 py-3 rounded-lg font-semibold">
+                Contacto
+            </a>
+        </div>
+    </div>
+</section>
+
+<section id="proyectos" class="py-20 bg-gray-800">
+    <div class="container mx-auto px-6">
+        <h2 class="text-4xl font-bold text-center mb-4">Proyectos</h2>
+        <p class="text-center text-gray-400 mb-12">Aplicaciones desarrolladas con Flask</p>
+        
+        <div class="grid md:grid-cols-3 gap-8">
+            {% for proyecto in proyectos %}
+            <div class="bg-gray-900 rounded-xl p-6 border border-gray-700">
+                <h3 class="text-xl font-bold mb-2">{{ proyecto.nombre }}</h3>
+                <p class="text-gray-400 mb-3">{{ proyecto.descripcion }}</p>
+                <p class="text-sm text-blue-400">{{ proyecto.tecnologias }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section id="habilidades" class="py-20 bg-gray-900">
+    <div class="container mx-auto px-6">
+        <h2 class="text-4xl font-bold text-center mb-4">Habilidades Tecnicas</h2>
+        <p class="text-center text-gray-400 mb-12">Tecnologias utilizadas en el curso</p>
+        
+        <div class="max-w-3xl mx-auto space-y-6">
+            {% for habilidad in habilidades %}
+            <div>
+                <div class="flex justify-between mb-2">
+                    <span>{{ habilidad.nombre }}</span>
+                    <span class="text-blue-400">{{ habilidad.nivel }}%</span>
+                </div>
+                <div class="w-full bg-gray-700 rounded-full h-3">
+                    <div class="bg-blue-500 h-3 rounded-full" style="width: {{ habilidad.nivel }}%"></div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section id="contacto" class="py-20 bg-gray-800">
+    <div class="container mx-auto px-6 max-w-2xl">
+        <h2 class="text-4xl font-bold text-center mb-4">Formulario de Contacto</h2>
+        <p class="text-center text-gray-400 mb-8">Envia tus datos para contacto</p>
+        
+        <form method="POST" action="{{ url_for('index') }}" class="space-y-6 bg-gray-900 p-8 rounded-xl border border-gray-700">
+            <div>
+                <label class="block mb-2">Nombre completo</label>
+                <input type="text" name="nombre" required
+                       class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500">
+            </div>
+            
+            <div>
+                <label class="block mb-2">Correo electronico</label>
+                <input type="email" name="email" required
+                       class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500">
+            </div>
+            
+            <div>
+                <label class="block mb-2">Mensaje</label>
+                <textarea name="mensaje" rows="5" required
+                          class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:border-blue-500"></textarea>
+            </div>
+            
+            <button type="submit"
+                    class="w-full bg-blue-600 hover:bg-blue-700 py-3 rounded-lg font-bold">
+                Enviar mensaje
+            </button>
+        </form>
+    </div>
+</section>
+
+{% endblock %}
